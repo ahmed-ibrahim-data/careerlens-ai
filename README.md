@@ -2,6 +2,8 @@
 
 Upload a CV and see which jobs it fits. CareerLens reads a CV (PDF, DOCX or plain text), predicts the job field, ranks matching openings from a fixed index of 13,842 postings, lists the skills you have against the ones you are missing, scores the CV, and matches a pasted job ad. No sign-up, and uploads are processed in memory and never stored.
 
+**Live demo:** https://careerlens-ai-lilac.vercel.app (Vercel, Python function plus static site, same repo)
+
 ![Results overview](docs/screenshots/05_results_overview.png)
 
 ## My part
