@@ -1,0 +1,13 @@
+Sara Ahmed
+sara.ahmed@example.com | +20 100 555 1234 | linkedin.com/in/saraahmed | github.com/saraahmed
+Summary
+Backend developer with 4 years of experience building REST APIs and data pipelines in Python.
+Skills
+Python, Django, Flask, PostgreSQL, SQL, Docker, Git, AWS, CI/CD, Jenkins, Redis, pandas, REST API, agile
+Experience
+Backend Developer - Tech Co (2021-2025): built microservices serving 50000 users, cut API latency by 35%, led a team of 4 engineers, wrote unit tests with 90% coverage and deployed on AWS with Docker and Jenkins CI/CD.
+Intern - Data Startup (2020): created ETL jobs in Python and SQL that processed 2 million rows per day.
+Projects
+Job recommender using machine learning and scikit-learn; REST API for a mobile app with Django and PostgreSQL.
+Education
+BSc Computer Science, Cairo University, 2020. Courses: algorithms, databases, software engineering, networking.

@@ -1,0 +1,25 @@
+# Keep the Vercel upload small: only what the website and the API function need.
+data/
+docs/*
+!docs/openapi.json
+tests/
+tools/
+samples/
+.github/
+outputs/*.png
+outputs/*.joblib
+outputs/*.csv
+outputs/*.txt
+outputs/metrics.json
+ml/train_evaluate.py
+ml/build_job_index.py
+ml/parquet_lite.py
+ml/predict_cv.py
+Dockerfile
+docker-compose.yml
+render.yaml
+Makefile
+requirements-train.txt
+requirements-dev.txt
+*.md
+!README.md

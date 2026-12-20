@@ -1,0 +1,7 @@
+model,accuracy,macro_f1,weighted_f1,top3_accuracy,fit_seconds
+Baseline-1 Majority class,0.1261,0.0055,0.0283,0.1852,0.2
+Baseline-2 Keyword overlap,0.512,0.4516,0.527,0.7464,64.2
+TFIDF + ComplementNB,0.7022,0.5058,0.6736,0.8959,0.8
+TFIDF + SGD logistic regression,0.7965,0.7064,0.7938,0.9368,56.3
+TFIDF + LinearSVC (C=0.1),0.7957,0.7029,0.7915,0.9279,57.7
+TFIDF + LinearSVC (C=0.5),0.797,0.7039,0.7922,0.9245,64.9

@@ -1,0 +1,492 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "CareerLens AI API",
+    "version": "1.2.0",
+    "description": "Analyze a CV: predicted job fields, detected skills, ranked job matches, skill gaps and CV health. Files are processed in memory and never stored. The API allows cross-origin calls (CORS), so the website can be hosted separately from the API."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "summary": "Liveness check",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "Service is up",
+            "content": {
+              "application/json": {
+                "example": {
+                  "ok": true,
+                  "status": "ready",
+                  "version": "1.2.0",
+                  "jobs_indexed": 13842
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/version": {
+      "get": {
+        "summary": "API version",
+        "tags": [
+          "System"
+        ],
+        "responses": {
+          "200": {
+            "description": "Version",
+            "content": {
+              "application/json": {
+                "example": {
+                  "version": "1.2.0"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "summary": "Analyze a CV",
+        "tags": [
+          "Analysis"
+        ],
+        "description": "Send either the raw bytes of a PDF, DOCX or TXT file (header X-Filename required, max 4 MB) or a JSON body {\"text\": \"...\"} (at least 50 words). Limited to 30 requests per minute per IP.",
+        "parameters": [
+          {
+            "name": "X-Filename",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string"
+            },
+            "description": "File name with extension (pdf, docx, txt). Required for file uploads."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/octet-stream": {
+              "schema": {
+                "type": "string",
+                "format": "binary"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "text"
+                ],
+                "properties": {
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Analysis result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Problem the user can fix (wrong type, empty, too large, too little text, unreadable file)",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "This file is not a PDF, DOCX or TXT. Save your CV in one of these formats."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Too many requests. Wait a minute and try again."
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server error",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "The analysis did not finish. Your file was not saved. Try again."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/match": {
+      "post": {
+        "summary": "Check one CV against one pasted job description",
+        "tags": [
+          "Analysis"
+        ],
+        "description": "JSON body with the CV text (returned by /api/analyze as cv_text) and the job ad text. Same rate limit as /api/analyze.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "cv_text",
+                  "job_text"
+                ],
+                "properties": {
+                  "cv_text": {
+                    "type": "string",
+                    "description": "At least 50 words"
+                  },
+                  "job_text": {
+                    "type": "string",
+                    "description": "At least 30 words"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Match result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Match"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "CV or job text missing or too short",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Paste the full job description (at least 30 words)."
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "example": {
+                  "error": "Too many requests. Wait a minute and try again."
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Result": {
+        "type": "object",
+        "properties": {
+          "fields": {
+            "type": "array",
+            "description": "Top-5 predicted job fields with probability (probabilities sum to 1 across all fields)",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "prob": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "skills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Skills detected in the CV (from the skill lexicon)"
+          },
+          "jobs": {
+            "type": "array",
+            "description": "Top 24 job postings ranked by hybrid score",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "company": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "exp": {
+                  "type": "string"
+                },
+                "snippet": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "integer",
+                  "description": "Hybrid relevance 0-100: 70% TF-IDF cosine + 30% skill overlap (not a hiring probability)"
+                },
+                "text_sim": {
+                  "type": "integer"
+                },
+                "skill_sim": {
+                  "type": "integer"
+                },
+                "matched": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "missing": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "coverage": {
+                  "type": "integer",
+                  "nullable": true,
+                  "description": "% of the job's detected skills found in the CV"
+                },
+                "exp_fit": {
+                  "type": "object",
+                  "nullable": true,
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "good",
+                        "warn",
+                        ""
+                      ]
+                    }
+                  },
+                  "description": "How the job's experience level compares with the years found in the CV"
+                }
+              }
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "description": "Skills missing most often across the matched jobs",
+            "items": {
+              "type": "object",
+              "properties": {
+                "skill": {
+                  "type": "string"
+                },
+                "jobs": {
+                  "type": "integer"
+                },
+                "pct": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "health": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "integer"
+              },
+              "words": {
+                "type": "integer"
+              },
+              "items": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "tip": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "categories": {
+                "type": "array",
+                "description": "Impact, Structure, Skills and Style, each scored 0-100; health.score is their average",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "score": {
+                      "type": "integer"
+                    },
+                    "note": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "flags": {
+                "type": "array",
+                "description": "Exact CV lines to improve, with the reason and a fix",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "line": {
+                      "type": "string"
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "tip": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "stats": {
+                "type": "object",
+                "properties": {
+                  "lines": {
+                    "type": "integer"
+                  },
+                  "with_numbers": {
+                    "type": "integer"
+                  },
+                  "action_verbs": {
+                    "type": "integer"
+                  },
+                  "weak_phrases": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          },
+          "years_detected": {
+            "type": "integer",
+            "nullable": true
+          },
+          "words": {
+            "type": "integer"
+          },
+          "cv_text": {
+            "type": "string",
+            "description": "The extracted CV text (up to 40,000 characters), returned to the caller so it can be used with /api/match. It is not stored."
+          },
+          "typical_experience": {
+            "type": "string",
+            "nullable": true,
+            "description": "Most common experience level asked by the matched jobs (no_exp, 1y, 2y, 3y, 5y)"
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Official learning links for skills that appear in gaps or missing-skill lists"
+          }
+        }
+      },
+      "Match": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "integer",
+            "description": "Hybrid relevance 0-100 (70% text cosine + 30% skill overlap), not a hiring probability"
+          },
+          "text_sim": {
+            "type": "integer"
+          },
+          "skill_sim": {
+            "type": "integer"
+          },
+          "coverage": {
+            "type": "integer",
+            "nullable": true,
+            "description": "% of the skills the ad asks for that the CV shows"
+          },
+          "skills_matched": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "skills_missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "keywords_matched": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Highest-weight terms of the ad that the CV already uses"
+          },
+          "keywords_missing": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Highest-weight terms of the ad missing from the CV"
+          },
+          "advice": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "links": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

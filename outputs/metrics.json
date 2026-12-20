@@ -1,0 +1,791 @@
+{
+  "dataset_quality": {
+    "dropped_rare_classes(<100 posts)": {
+      "Block-chain": 1,
+      "SAP": 1,
+      "React": 1,
+      "Product Owner": 1
+    },
+    "rows_raw": 141897,
+    "rows_after_cleaning": 141890,
+    "rows_after_dedup": 141886,
+    "n_classes": 41,
+    "imbalance_ratio_max_min": 118.6,
+    "largest_class": [
+      "JavaScript",
+      17902
+    ],
+    "smallest_class": [
+      "Rust",
+      151
+    ],
+    "median_words": 229,
+    "n_companies": 10893,
+    "top10_company_share": 0.1259,
+    "published_range": [
+      "2020-01-01",
+      "2023-09-01"
+    ],
+    "class_counts": {
+      "JavaScript": 17902,
+      "Java": 8712,
+      "DevOps": 7978,
+      ".NET": 7826,
+      "Other": 7534,
+      "QA Automation": 7047,
+      "Marketing": 6933,
+      "QA": 6774,
+      "Node.js": 6416,
+      "PHP": 5740,
+      "Python": 5734,
+      "Project Manager": 4618,
+      "HR": 4063,
+      "Design": 4019,
+      "Sales": 4014,
+      "C++": 3743,
+      "Business Analyst": 3679,
+      "Support": 2819,
+      "Android": 2651,
+      "iOS": 2398,
+      "Data Science": 2262,
+      "Product Manager": 1939,
+      "Lead": 1861,
+      "Ruby": 1834,
+      "Golang": 1747,
+      "Sysadmin": 1693,
+      "SQL": 1459,
+      "Data Engineer": 1451,
+      "Unity": 1165,
+      "Lead Generation": 840,
+      "Security": 830,
+      "Data Analyst": 767,
+      "Recruiter": 604,
+      "Artist": 554,
+      "Scala": 492,
+      "Technical Writing": 426,
+      "SEO": 423,
+      "Flutter": 392,
+      "Scrum Master": 231,
+      "Salesforce": 165,
+      "Rust": 151
+    }
+  },
+  "split": {
+    "train": 101260,
+    "val": 20272,
+    "test": 20354,
+    "group_overlap_train_test": 0
+  },
+  "validation_results": [
+    {
+      "model": "Baseline-1 Majority class",
+      "accuracy": 0.1261,
+      "macro_f1": 0.0055,
+      "weighted_f1": 0.0283,
+      "top3_accuracy": 0.1852,
+      "fit_seconds": 0.2
+    },
+    {
+      "model": "Baseline-2 Keyword overlap",
+      "accuracy": 0.512,
+      "macro_f1": 0.4516,
+      "weighted_f1": 0.527,
+      "top3_accuracy": 0.7464,
+      "fit_seconds": 64.2
+    },
+    {
+      "model": "TFIDF + ComplementNB",
+      "accuracy": 0.7022,
+      "macro_f1": 0.5058,
+      "weighted_f1": 0.6736,
+      "top3_accuracy": 0.8959,
+      "fit_seconds": 0.8
+    },
+    {
+      "model": "TFIDF + SGD logistic regression",
+      "accuracy": 0.7965,
+      "macro_f1": 0.7064,
+      "weighted_f1": 0.7938,
+      "top3_accuracy": 0.9368,
+      "fit_seconds": 56.3
+    },
+    {
+      "model": "TFIDF + LinearSVC (C=0.1)",
+      "accuracy": 0.7957,
+      "macro_f1": 0.7029,
+      "weighted_f1": 0.7915,
+      "top3_accuracy": 0.9279,
+      "fit_seconds": 57.7
+    },
+    {
+      "model": "TFIDF + LinearSVC (C=0.5)",
+      "accuracy": 0.797,
+      "macro_f1": 0.7039,
+      "weighted_f1": 0.7922,
+      "top3_accuracy": 0.9245,
+      "fit_seconds": 64.9
+    }
+  ],
+  "best_model": "TFIDF + SGD logistic regression",
+  "test_results": {
+    "Baseline-1 Majority class": {
+      "accuracy": 0.1256,
+      "macro_f1": 0.0054,
+      "weighted_f1": 0.028,
+      "top3_accuracy": 0.1844
+    },
+    "Baseline-2 Keyword overlap": {
+      "accuracy": 0.4996,
+      "macro_f1": 0.4402,
+      "weighted_f1": 0.5169,
+      "top3_accuracy": 0.7318
+    },
+    "Proposed: TFIDF + SGD logistic regression": {
+      "accuracy": 0.7954,
+      "macro_f1": 0.6937,
+      "weighted_f1": 0.7937,
+      "top3_accuracy": 0.9345,
+      "macro_f1_95ci": [
+        0.6845,
+        0.7041
+      ]
+    }
+  },
+  "most_confused_pairs": [
+    [
+      155,
+      "JavaScript",
+      "Node.js"
+    ],
+    [
+      93,
+      "QA Automation",
+      "QA"
+    ],
+    [
+      92,
+      "JavaScript",
+      "PHP"
+    ],
+    [
+      76,
+      "Other",
+      "Marketing"
+    ],
+    [
+      65,
+      "Node.js",
+      "JavaScript"
+    ],
+    [
+      60,
+      "Other",
+      "JavaScript"
+    ],
+    [
+      57,
+      "Recruiter",
+      "HR"
+    ],
+    [
+      57,
+      "QA",
+      "QA Automation"
+    ],
+    [
+      49,
+      "Other",
+      "Support"
+    ],
+    [
+      47,
+      "Marketing",
+      "SEO"
+    ]
+  ],
+  "top_terms_per_class": {
+    ".NET": [
+      "net",
+      "wpf",
+      "xamarin",
+      "developer",
+      "unity",
+      "entity",
+      "azure",
+      "software",
+      "umbraco",
+      "unit"
+    ],
+    "Android": [
+      "android",
+      "kotlin",
+      "jetpack",
+      "mobile",
+      "flutter",
+      "coroutines",
+      "rxjava",
+      "senior",
+      "synchronization",
+      "unit"
+    ],
+    "Artist": [
+      "artist",
+      "autocad",
+      "3d",
+      "spine",
+      "illustrator",
+      "creatives",
+      "designers",
+      "modeler",
+      "baking",
+      "art"
+    ],
+    "Business Analyst": [
+      "analyst",
+      "business",
+      "ba",
+      "requirements",
+      "analysis",
+      "bi",
+      "documentation",
+      "stories",
+      "bpmn",
+      "world"
+    ],
+    "C++": [
+      "qt",
+      "embedded",
+      "linux",
+      "stl",
+      "developer",
+      "17",
+      "mfc",
+      "software",
+      "cmake",
+      "boost"
+    ],
+    "Data Analyst": [
+      "analyst",
+      "data",
+      "analytics",
+      "taxonomy",
+      "powerbi",
+      "bi",
+      "extract",
+      "chain",
+      "sheets",
+      "location"
+    ],
+    "Data Engineer": [
+      "data",
+      "engineer",
+      "airflow",
+      "format",
+      "qlik",
+      "pipelines",
+      "sam",
+      "5years",
+      "engineering",
+      "openedge"
+    ],
+    "Data Science": [
+      "scientist",
+      "data",
+      "science",
+      "ml",
+      "opencv",
+      "engineer",
+      "erp",
+      "downstream",
+      "nlp",
+      "sql"
+    ],
+    "Design": [
+      "designer",
+      "design",
+      "ux",
+      "portfolio",
+      "ui",
+      "sketch",
+      "user",
+      "figma",
+      "designs",
+      "prototyping"
+    ],
+    "DevOps": [
+      "devops",
+      "engineer",
+      "infrastructure",
+      "deployment",
+      "kubernetes",
+      "aws",
+      "terraform",
+      "bash",
+      "deploy",
+      "sre"
+    ],
+    "Flutter": [
+      "flutter",
+      "app",
+      "interview",
+      "mobile",
+      "adtech",
+      "bloc",
+      "skip",
+      "readable",
+      "experienced",
+      "innovation"
+    ],
+    "Golang": [
+      "golang",
+      "lang",
+      "grpc",
+      "backend",
+      "developer",
+      "distributed",
+      "kubernetes",
+      "soa",
+      "language",
+      "languages"
+    ],
+    "HR": [
+      "hr",
+      "recruiter",
+      "recruitment",
+      "talent",
+      "employee",
+      "partner",
+      "people",
+      "recruiting",
+      "hris",
+      "human"
+    ],
+    "Java": [
+      "java",
+      "spring",
+      "aem",
+      "hibernate",
+      "hybris",
+      "developer",
+      "software",
+      "clojure",
+      "boot",
+      "javafx"
+    ],
+    "JavaScript": [
+      "react",
+      "angular",
+      "javascript",
+      "frontend",
+      "developer",
+      "end",
+      "reactjs",
+      "js",
+      "typescript",
+      "script"
+    ],
+    "Lead": [
+      "architect",
+      "lead",
+      "cto",
+      "architecture",
+      "officer",
+      "leader",
+      "engineering",
+      "technical",
+      "hiring",
+      "director"
+    ],
+    "Lead Generation": [
+      "generation",
+      "lead",
+      "researcher",
+      "generator",
+      "b1",
+      "outstaffing",
+      "apollo",
+      "finding",
+      "ibp",
+      "ukrainian"
+    ],
+    "Marketing": [
+      "marketing",
+      "content",
+      "marketer",
+      "campaigns",
+      "cmo",
+      "smm",
+      "campaign",
+      "ads",
+      "channel",
+      "ppc"
+    ],
+    "Node.js": [
+      "node",
+      "nodejs",
+      "js",
+      "nestjs",
+      "backend",
+      "mongodb",
+      "nest",
+      "aws",
+      "code",
+      "expressjs"
+    ],
+    "Other": [
+      "elixir",
+      "bubble",
+      "sap",
+      "delphi",
+      "perl",
+      "salesforce",
+      "nav",
+      "rpa",
+      "legal",
+      "solidity"
+    ],
+    "PHP": [
+      "php",
+      "laravel",
+      "symfony",
+      "magento",
+      "wordpress",
+      "drupal",
+      "php7",
+      "mysql",
+      "developer",
+      "oop"
+    ],
+    "Product Manager": [
+      "product",
+      "manager",
+      "owner",
+      "products",
+      "roadmap",
+      "roadmaps",
+      "management",
+      "market",
+      "analytics",
+      "manufacturing"
+    ],
+    "Project Manager": [
+      "project",
+      "manager",
+      "management",
+      "pm",
+      "projects",
+      "jira",
+      "agile",
+      "scrum",
+      "coordinator",
+      "upper"
+    ],
+    "Python": [
+      "python",
+      "django",
+      "developer",
+      "flask",
+      "python3",
+      "odoo",
+      "asyncio",
+      "backend",
+      "ai",
+      "aiohttp"
+    ],
+    "QA": [
+      "qa",
+      "manual",
+      "testing",
+      "test",
+      "engineer",
+      "quality",
+      "assurance",
+      "tester",
+      "postman",
+      "verify"
+    ],
+    "QA Automation": [
+      "automation",
+      "aqa",
+      "automated",
+      "qa",
+      "testing",
+      "tests",
+      "test",
+      "java",
+      "auto",
+      "selenium"
+    ],
+    "Recruiter": [
+      "recruiter",
+      "looking",
+      "candidates",
+      "non",
+      "recruiting",
+      "recruitment",
+      "talents",
+      "join",
+      "polish",
+      "greenhouse"
+    ],
+    "Ruby": [
+      "ruby",
+      "ror",
+      "rails",
+      "elixir",
+      "shopify",
+      "relational",
+      "sidekiq",
+      "backend",
+      "postgresql",
+      "rspec"
+    ],
+    "Rust": [
+      "rust",
+      "web3",
+      "blockchain",
+      "chain",
+      "theory",
+      "defi",
+      "protocol",
+      "cosmwasm",
+      "developer",
+      "haskell"
+    ],
+    "SEO": [
+      "seo",
+      "specialist",
+      "links",
+      "ga4",
+      "geo",
+      "growing",
+      "hi",
+      "month",
+      "keyword",
+      "aso"
+    ],
+    "SQL": [
+      "sql",
+      "database",
+      "dba",
+      "data",
+      "bigdata",
+      "db",
+      "pl",
+      "metabase",
+      "mssql",
+      "spotfire"
+    ],
+    "Sales": [
+      "sales",
+      "selling",
+      "business",
+      "manager",
+      "clients",
+      "presales",
+      "closing",
+      "representative",
+      "quota",
+      "bd"
+    ],
+    "Salesforce": [
+      "salesforce",
+      "apex",
+      "objects",
+      "commerce",
+      "looking",
+      "cpq",
+      "cloud",
+      "lead",
+      "object",
+      "based"
+    ],
+    "Scala": [
+      "scala",
+      "akka",
+      "haskell",
+      "wix",
+      "scale",
+      "scalatest",
+      "hbase",
+      "services",
+      "possible",
+      "spark"
+    ],
+    "Scrum Master": [
+      "scrum",
+      "master",
+      "agile",
+      "openedge",
+      "facilitating",
+      "transformation",
+      "help",
+      "gas",
+      "culture",
+      "sprint"
+    ],
+    "Security": [
+      "security",
+      "penetration",
+      "cybersecurity",
+      "information",
+      "coldfusion",
+      "siem",
+      "vulnerability",
+      "secure",
+      "cyber",
+      "gdpr"
+    ],
+    "Support": [
+      "support",
+      "customer",
+      "agent",
+      "issues",
+      "customers",
+      "specialist",
+      "success",
+      "zendesk",
+      "ticketing",
+      "technical"
+    ],
+    "Sysadmin": [
+      "administrator",
+      "admin",
+      "sysadmin",
+      "administration",
+      "linux",
+      "infrastructure",
+      "helpdesk",
+      "sysops",
+      "noc",
+      "engineer"
+    ],
+    "Technical Writing": [
+      "writer",
+      "documentation",
+      "copywriter",
+      "technical",
+      "information",
+      "manuals",
+      "datalayer",
+      "writing",
+      "checking",
+      "publications"
+    ],
+    "Unity": [
+      "unity",
+      "game",
+      "games",
+      "unity3d",
+      "playable",
+      "worlds",
+      "webgl",
+      "unreal",
+      "features",
+      "drawing"
+    ],
+    "iOS": [
+      "ios",
+      "swift",
+      "objective",
+      "swiftui",
+      "macos",
+      "rxswift",
+      "uikit",
+      "mobile",
+      "app",
+      "cocoa"
+    ]
+  },
+  "leakage_experiment": {
+    "random_split_macro_f1": 0.7093,
+    "company_grouped_macro_f1": 0.6937,
+    "random_split_near_duplicate_rate(cos>=0.9)": 0.0587,
+    "company_grouped_near_duplicate_rate(cos>=0.9)": 0.0063,
+    "random_split_company_overlap_share": 0.9726
+  },
+  "retrieval_test": {
+    "full_text_query": {
+      "Keyword overlap (baseline)": {
+        "P@1": 0.3813,
+        "P@5": 0.316,
+        "P@10": 0.2864,
+        "NDCG@10": 0.3042
+      },
+      "TF-IDF cosine": {
+        "P@1": 0.5127,
+        "P@5": 0.5048,
+        "P@10": 0.5026,
+        "NDCG@10": 0.504
+      },
+      "Skill overlap only": {
+        "P@1": 0.526,
+        "P@5": 0.5127,
+        "P@10": 0.504,
+        "NDCG@10": 0.5076
+      },
+      "Hybrid cosine+skills (alpha=0.3)": {
+        "P@1": 0.602,
+        "P@5": 0.5754,
+        "P@10": 0.5587,
+        "NDCG@10": 0.5671
+      },
+      "Random ranking (expected)": {
+        "P@1": 0.0476,
+        "P@5": 0.0476,
+        "P@10": 0.0476,
+        "NDCG@10": null
+      }
+    },
+    "skills_only_query": {
+      "Keyword overlap (baseline)": {
+        "P@1": 0.3406,
+        "P@5": 0.3541,
+        "P@10": 0.3596,
+        "NDCG@10": 0.3564
+      },
+      "TF-IDF cosine": {
+        "P@1": 0.4827,
+        "P@5": 0.4677,
+        "P@10": 0.4657,
+        "NDCG@10": 0.4682
+      },
+      "Skill overlap only": {
+        "P@1": 0.526,
+        "P@5": 0.5127,
+        "P@10": 0.504,
+        "NDCG@10": 0.5076
+      },
+      "Hybrid cosine+skills (alpha=0.5)": {
+        "P@1": 0.56,
+        "P@5": 0.5321,
+        "P@10": 0.5279,
+        "NDCG@10": 0.5335
+      },
+      "Random ranking (expected)": {
+        "P@1": 0.0476,
+        "P@5": 0.0476,
+        "P@10": 0.0476,
+        "NDCG@10": null
+      }
+    }
+  },
+  "hybrid_alpha_chosen_on_validation": {
+    "full_text_query": 0.3,
+    "skills_only_query": 0.5
+  },
+  "f1_lowest5": {
+    "Salesforce": 0.319,
+    "Technical Writing": 0.328,
+    "Recruiter": 0.349,
+    "Data Analyst": 0.372,
+    "Other": 0.391
+  },
+  "f1_highest5": {
+    ".NET": 0.888,
+    "Java": 0.891,
+    "DevOps": 0.898,
+    "Ruby": 0.91,
+    "Design": 0.916
+  }
+}

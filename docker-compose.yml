@@ -1,0 +1,9 @@
+services:
+  careerlens:
+    build: .
+    image: careerlens-ai:1.1.0
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+    restart: unless-stopped

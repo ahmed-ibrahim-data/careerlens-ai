@@ -1,0 +1,11 @@
+,,P@1,P@5,P@10,NDCG@10
+full_text_query,Keyword overlap (baseline),0.3813,0.316,0.2864,0.3042
+full_text_query,TF-IDF cosine,0.5127,0.5048,0.5026,0.504
+full_text_query,Skill overlap only,0.526,0.5127,0.504,0.5076
+full_text_query,Hybrid cosine+skills (alpha=0.3),0.602,0.5754,0.5587,0.5671
+full_text_query,Random ranking (expected),0.0476,0.0476,0.0476,
+skills_only_query,Keyword overlap (baseline),0.3406,0.3541,0.3596,0.3564
+skills_only_query,TF-IDF cosine,0.4827,0.4677,0.4657,0.4682
+skills_only_query,Skill overlap only,0.526,0.5127,0.504,0.5076
+skills_only_query,Hybrid cosine+skills (alpha=0.5),0.56,0.5321,0.5279,0.5335
+skills_only_query,Random ranking (expected),0.0476,0.0476,0.0476,

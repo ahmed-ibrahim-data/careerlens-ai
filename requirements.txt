@@ -1,0 +1,3 @@
+# Runtime (website + API): numpy and pypdf only. The trained model is exported to outputs/*_lite.* by ml/export_lite.py.
+numpy>=2.0,<3
+pypdf>=5
